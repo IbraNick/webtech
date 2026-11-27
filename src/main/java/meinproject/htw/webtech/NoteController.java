@@ -24,4 +24,9 @@ public class NoteController {
 		return noteSer.get(noteId);
 	}
 
+	@GetMapping("/api/notes")
+	public List<Note> getAllNotes(){
+		return noteSer.getAll();
+	}
+
 }

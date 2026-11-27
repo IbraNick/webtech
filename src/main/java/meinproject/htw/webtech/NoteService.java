@@ -3,6 +3,9 @@ package meinproject.htw.webtech;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class NoteService {
     @Autowired
@@ -14,6 +17,12 @@ public class NoteService {
 
     public Note get(Long id) {
         return noteRepo.findById(id).orElseThrow(RuntimeException::new);
+    }
+
+    public List<Note> getAll() {
+        List<Note> noteList =  new ArrayList<>();
+        noteRepo.findAll().forEach(noteList::add);
+        return noteList;
     }
 
 }
