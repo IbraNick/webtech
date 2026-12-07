@@ -15,7 +15,13 @@ public class NoteController {
 
 	@PostMapping("/api/notes")
 	public Note createNote(@RequestBody Note note) {
-		return noteSer.save(note);
+		Note newNote = new Note(
+				null,
+				note.getTitle(),
+				note.getTranscript(),
+				Instant.now()
+		);
+		return noteSer.save(newNote);
 	}
 
 	@GetMapping("/api/notes/{id}")
