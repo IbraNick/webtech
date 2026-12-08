@@ -24,5 +24,7 @@ public class NoteService {
         noteRepo.findAll().forEach(noteList::add);
         return noteList;
     }
-
+    public void delete(Long id) {
+        noteRepo.deleteById(id);
+    }
 }

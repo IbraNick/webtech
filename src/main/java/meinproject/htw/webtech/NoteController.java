@@ -2,6 +2,7 @@ package meinproject.htw.webtech;
 
 import java.time.Instant;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,4 +36,9 @@ public class NoteController {
 		return noteSer.getAll();
 	}
 
+	@DeleteMapping("/api/notes/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void deleteNote(@PathVariable Long id) {
+		noteSer.delete(id);
+	}
 }
